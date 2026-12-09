@@ -1,38 +1,47 @@
-<p align="center">
-  <img src="assets/ferrite.svg" width="180" alt="Ferrite — a magnetically attractive status bar">
-</p>
+<div align="center">
 
-<h1 align="center">🧲 Ferrite</h1>
+<img src="assets/ferrite.svg" width="180" alt="Ferrite — a magnetically attractive status bar">
 
-<p align="center">
-  <strong>A magnetically attractive, low-CPU, configurable status bar for <a href="https://swaywm.org/">sway</a> — written in Rust.</strong>
-  <br/>
-  <sub>The name: <em>ferrite</em> is a magnetically attracted material — and this bar is <em>magnetically attractive</em>.</sub>
-</p>
+# 🧲 Ferrite
 
-<p align="center">
-  <a href="https://www.rust-lang.org/"><img alt="Rust" src="https://img.shields.io/badge/Rust-1.85%2B-orange?logo=rust"></a>
-  <img alt="edition 2024" src="https://img.shields.io/badge/edition-2024-orange?logo=rust">
-  <img alt="platform" src="https://img.shields.io/badge/platform-Linux%2FWayland-lightgrey?logo=linux">
-  <img alt="protocol" src="https://img.shields.io/badge/protocol-i3bar-blue?logo=i3">
-  <a href="https://swaywm.org/"><img alt="sway" src="https://img.shields.io/badge/sway-1.12-blue"></a>
-  <a href="#license"><img alt="license" src="https://img.shields.io/badge/license-MIT-blue"></a>
-</p>
+**A magnetically attractive, low-CPU, configurable status bar for [sway](https://swaywm.org/) — written in Rust.**
 
-<p align="center">
-  <img alt="CPU" src="https://img.shields.io/badge/CPU-~1.2%25_1--core-brightgreen">
-  <img alt="RAM" src="https://img.shields.io/badge/RAM-~4_MiB-brightgreen">
-  <img alt="binary" src="https://img.shields.io/badge/binary-~1.8_MB-brightgreen">
-  <img alt="threads" src="https://img.shields.io/badge/threads-13--20-brightgreen">
-  <img alt="clippy" src="https://img.shields.io/badge/clippy-pedantic%20%2B%20nursery-success">
-  <img alt="tests" src="https://img.shields.io/badge/tests-14%20passed-success">
-</p>
+[![Rust](https://img.shields.io/badge/Rust-1.88-000000?style=for-the-badge&logo=rust&logoColor=white)](https://www.rust-lang.org/)
+[![sway](https://img.shields.io/badge/sway-1.12-00A8E8?style=for-the-badge)](https://swaywm.org/)
+[![i3bar](https://img.shields.io/badge/protocol-i3bar-4B8BBE?style=for-the-badge&logo=i3&logoColor=white)](https://i3wm.org/docs/i3bar-protocol.html)
+[![Wayland](https://img.shields.io/badge/platform-Wayland-FFBC00?style=for-the-badge&logo=wayland&logoColor=black)](https://wayland.freedesktop.org/)
+[![License](https://img.shields.io/github/license/4q4r/Ferrite?style=for-the-badge)](https://github.com/4q4r/Ferrite/blob/main/LICENSE)
+[![Tests](https://img.shields.io/badge/tests-14%20passed-brightgreen?style=for-the-badge)](#-testing)
+
+[Features](#-features) · [Installation](#-installation) · [Usage](#-usage) · [Architecture](#-architecture) · [Configuration](#-configuration) · [Testing](#-testing)
+
+</div>
 
 ---
 
-Ferrite is a reimagining of a typical `swaybar` bash script — **the same information on the bar**, but with the fork/exec storm and the `sleep 1`-inside-`awk` stalls removed. The binary is meant to be placed in your sway config **without a `timeout` wrapper** and still idle the CPU between ticks.
+## 📑 Table of Contents
+
+- [Features](#-features)
+- [The Bar](#-the-bar)
+- [Performance](#-performance)
+- [Installation](#-installation)
+- [Usage](#-usage)
+- [Configuration](#-configuration)
+- [Click Events](#-click-events)
+- [Architecture](#-architecture)
+- [Project Structure](#-project-structure)
+- [Testing](#-testing)
+- [Security](#-security)
+- [Possible extensions](#-possible-extensions)
+- [License](#-license)
+
+---
 
 ## ✨ Features
+
+Ferrite is a reimagining of a typical `swaybar` bash script — **the same information on the bar**, but with the fork/exec storm and the `sleep 1`-inside-`awk` stalls removed. The binary is meant to be placed in your sway config **without a `timeout` wrapper** and still idle the CPU between ticks.
+
+The name: _ferrite_ is a magnetically attracted material — and this bar is _magnetically attractive_.
 
 |                                  |                                                                                                                                                                                |
 | -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -46,7 +55,7 @@ Ferrite is a reimagining of a typical `swaybar` bash script — **the same infor
 | 🦀 **Rust-tight**                | `clippy::pedantic` + `nursery` with `-D warnings`; no `unwrap` on I/O paths; graceful on partial hardware.                                                                     |
 | 📦 **Tiny**                      | Stripped release binary ≈ **1.8 MiB**; resident memory ≈ **4 MiB**.                                                                                                            |
 
-## 📊 The bar
+## 📊 The Bar
 
 A live `--plain` sample (Nerd Font glyphs render as icons in a real terminal):
 
@@ -56,7 +65,7 @@ RU |  󰈛 3%  󰏅 6.4G  󰸹 50°C  󰂢 79% 2h15 |  󰤨 TP-Link_E5DA  98%  1
 
 Grouped by the layout template — `lang | cpu mem temp bat | net vpn bt vol bri | packages mpris date` — with `|` between groups and a space within. Blocks whose backing tool is absent (no VPN, no player, no pending updates) hide themselves.
 
-## ⚡ Why it uses ~0 CPU
+## ⚡ Performance
 
 - **One writer thread** renders a snapshot of shared state to stdout every `render_interval_ms` (default 250 ms) and sleeps the rest of the tick.
 - **Event-driven modules** block until the thing they watch actually changes:
@@ -131,28 +140,33 @@ echo "core-time: $(awk -v d=$((b-a)) -v c=$(getconf CLK_TCK) 'BEGIN{printf "%.3f
 grep -E '^(VmRSS|VmHWM|VmPeak):' /proc/$PID/status
 ```
 
-## 🚀 Install
+## 🚀 Installation
+
+**Prerequisites:** Rust 1.88+ (the MSRV in `Cargo.toml`; edition 2024) and a Linux/Wayland session running sway.
 
 ```sh
+git clone https://github.com/4q4r/Ferrite.git
+cd Ferrite
 cargo install --path .          # from a clone
 # or copy the release binary directly:
+cargo build --release
 cp target/release/ferrite ~/.cargo/bin/
 ```
 
-## 🧷 Wire it into sway
+### 🧷 Wire it into sway
 
 In `~/.config/sway/config`:
 
 ```text
 bar {
-    status_command = "ferrite"     # no `timeout` — see "Why ~0 CPU" above
+    status_command = "ferrite"     # no `timeout` — see "Performance" above
     # ...your colors, position, fonts, etc.
 }
 ```
 
 Then `swaymsg reload`. Ferrite writes `~/.config/ferrite/config.toml` on first run (if absent) and continues with the defaults.
 
-## 🛠️ Usage
+## 🔧 Usage
 
 ```text
 ferrite [--plain] [--config <path>] [--print-config]
@@ -164,9 +178,9 @@ ferrite [--plain] [--config <path>] [--print-config]
 | `--config <path>` | Load config from `<path>` instead of `~/.config/ferrite/config.toml`.                                                                      |
 | `--print-config`  | Dump the built-in default config to stdout and exit (`ferrite --print-config > ~/.config/ferrite/config.toml` to seed a hand-edited file). |
 
-## ⚙️ Configuration
+## 🧰 Configuration
 
-Config lives at `~/.config/ferrite/config.toml`. Run `ferrite --print-config` to see every option with comments — it dumps exactly the file below, which is the complete, valid default.
+Config lives at `~/.config/ferrite/config.toml` (or `$XDG_CONFIG_HOME/ferrite/config.toml`). Run `ferrite --print-config` to see every option with comments — it dumps exactly the file below, which is the complete, valid default.
 
 <details>
 <summary><strong>📖 Full default config</strong> (<code>--print-config</code> output)</summary>
@@ -333,7 +347,7 @@ wifi_excellent = "█"
 
 **Logical icon keys (stable across packs):** `cpu, mem, temp, bat_charging, bat_full, bat_high, bat_mid, bat_low, bat_empty, vol_mute, vol_low, vol_mid, vol_high, bri_low, bri_mid, bri_high, wifi_excellent, wifi_good, wifi_fair, wifi_weak, wifi_off, wired, bt_off, bt_on, bt_connected, lang, net_down, net_up, packages, vpn, music`.
 
-## 🖱️ Click events
+## 👆 Click Events
 
 With `click_events = true` (default for i3bar), sway forwards mouse clicks on stdin and Ferrite routes them **config-driven**: each block carries its layout name, and `[click_actions.<name>]` maps a button number to a shell command. Buttons: `1`=left, `2`=middle, `3`=right, `4`=wheel-up, `5`=wheel-down; `"*"` matches any button not otherwise listed. Commands run via `sh -c` (pipes, `$term`, quotes all work), fire-and-forget and reaped — **zero cost unless you click**.
 
@@ -354,33 +368,48 @@ Add or change an action by editing `[click_actions]` — no code change needed.
 
 > **`lang` is the one polled module.** Sway fires **no** Input event when the layout changes via xkb options (`grp:win_space_toggle`, `grp:alt_shift_toggle`, …) or `xkb_switch_pattern next`, so the block re-queries `get_inputs` on `modules.lang.interval_ms` (default 1 s, clamped ≥250 ms). That is one IPC round-trip per tick — the price of freshness when no event source exists; raise `interval_ms` to cut traffic. The default click action uses `xkb_switch_pattern next`, which is a **no-op when no `grp:*` toggle pattern is configured**; for a robust us↔ru flip that needs no pattern, swap in a `sh -c` snippet that reads the current layout and toggles **by index** (`xkb_switch_layout 0`/`1`) — that is what the author runs in their live config.
 
-## 🩺 Graceful on partial hardware
+## 🧭 Architecture
+
+```mermaid
+flowchart LR
+    Sway["sway / swaybar"] -->|"status_command = ferrite"| Main["main: parse args<br/>load or seed config"]
+
+    subgraph Ferrite["ferrite process"]
+        Main --> Config["config::load_or_init<br/>~/.config/ferrite/config.toml"]
+        Main --> Colors["colors::resolve<br/>static or pywal"]
+        Main --> Icons["icons::build<br/>pack + overrides"]
+        Config --> Layout["layout::parse<br/>{module} + literal separators"]
+        Layout --> Spawn["modules::spawn<br/>one thread per referenced module"]
+        Spawn --> State[("BarState<br/>Arc&lt;Mutex&lt;HashMap&gt;&gt;")]
+        State --> Render["render loop<br/>every render_interval_ms"]
+        Render -->|"stdout: i3bar JSON ticks<br/>or --plain text"| Sway
+        Sway -->|"click_events on stdin"| Click["click loop"]
+        Click -->|"sh -c, fire-and-forget"| Action["[click_actions] command"]
+    end
+
+    subgraph Sources["Module data sources"]
+        DBus["bluez / MPRIS2 D-Bus<br/>event-driven"]
+        Sysfs["/proc + /sys<br/>zero-fork reads"]
+        Forks["pamixer / iw / ip /<br/>checkupdates, timeout-guarded"]
+        IPC["sway IPC get_inputs<br/>polled once per second"]
+    end
+
+    DBus --> Spawn
+    Sysfs --> Spawn
+    Forks --> Spawn
+    IPC --> Spawn
+```
+
+The process is deliberately small:
+
+1. **Startup.** `main` parses the CLI, loads `config.toml` (seeding it from the embedded default on first run), resolves the palette once, builds the icon set, parses the layout template, and spawns exactly the modules referenced by `{name}` placeholders. An unknown name is logged and skipped — it produces no block.
+2. **Module threads.** Each module owns one thread and publishes its `Block` into `BarState`; a `None` result leaves the previous block in place (anti-flicker). Event-driven modules block on D-Bus signals, sysfs/proc modules re-read cheaply on their interval, and fork-based modules are throttled and hard-killed on timeout.
+3. **Render loop.** The writer snapshots `BarState`, walks the parsed layout, inserts literal separators as their own zero-width blocks, applies bar-wide markup/color defaults, and writes one i3bar tick per `render_interval_ms` (clamped to ≥20 ms). A closed stdout means sway exited — the loop stops quietly.
+4. **Click loop.** When `click_events = true`, a separate thread reads the i3bar "infinite array" click stream from stdin, strips the leading `[`/`,` framing, routes each click by block name and button number through `[click_actions]`, and runs the command via `sh -c` on a throwaway thread so a slow helper never blocks dispatch.
+
+### 🩺 Graceful on partial hardware
 
 Modules return an empty block (or simply don't render) when their backing file/device is absent — a desktop without a battery, a machine without Bluetooth, or an unplugged Wi-Fi adapter never panic and never flash a placeholder. Transient read failures leave the last good value in place (anti-flicker).
-
-## 🏗️ Architecture
-
-```text
-src/
-  main.rs         args, config load/seed, thread spawn, render loop, stdin click loop
-  config.rs       serde model, default seeding, load_or_init
-  colors.rs       palette resolution (static / pywal), once at startup
-  protocol.rs     i3bar header / per-tick block arrays / plain mode / name injection
-  layout.rs       layout template parser ({module} + literal separators)
-  state.rs        shared BarState (Arc<Mutex>), Block, Ctx
-  icons.rs        pack resolution + overrides
-  util.rs         sysfs/proc readers, statvfs, glob match, timeout-guarded subprocess runner
-  modules/
-    mod.rs        registry + poller helper
-    lang.rs       polled IPC (sway get_inputs on a timer — no event on layout change)
-    bluetooth.rs  event-driven (zbus) + bluetoothctl fallback
-    mpris.rs      event-driven (zbus session) MPRIS2 now-playing
-    net.rs        multi-NIC: every physical up+carrier link (wifi+lan), rx/tx rate (zero-fork), throttled iw/ip
-    vpn.rs        zero-fork /sys/class/net operstate glob match
-    packages.rs   throttled, timeout-guarded checkupdates fork
-    cpu.rs        Δ /proc/stat jiffies
-    mem.rs temp.rs brightness.rs volume.rs disk.rs load.rs date.rs
-```
 
 ### Module list
 
@@ -402,10 +431,72 @@ src/
 | `packages` | throttled `checkupdates` (30 min)     | fork         |
 | `date`     | `time` crate                          | zero-fork    |
 
+## 📁 Project Structure
+
+```text
+Ferrite/
+├── src/
+│   ├── main.rs            CLI args, config load/seed, module spawn, render loop, stdin click loop
+│   ├── config.rs          serde TOML model, defaults, first-run seeding, load_from/load_or_init
+│   ├── colors.rs          palette resolution (static / pywal), once at startup
+│   ├── icons.rs           pack resolution + per-key overrides
+│   ├── layout.rs          {module} template parser + module-name extraction
+│   ├── protocol.rs        i3bar header/tick framing, block styling, plain mode
+│   ├── state.rs           Block model, shared BarState (Arc<Mutex>), Ctx
+│   ├── util.rs            sysfs/proc readers, statvfs, glob match, timeout-guarded subprocess runner
+│   └── modules/
+│       ├── mod.rs         registry + poller helper (interval clamped ≥50 ms)
+│       ├── bluetooth.rs   event-driven zbus system bus + bluetoothctl fallback
+│       ├── mpris.rs       event-driven zbus session bus MPRIS2 now-playing
+│       ├── lang.rs        polled sway IPC get_inputs (no event on layout change)
+│       ├── net.rs         multi-NIC enumeration, rx/tx rate, throttled iw/ip
+│       ├── vpn.rs         zero-fork operstate glob match
+│       ├── packages.rs    throttled, timeout-guarded checkupdates fork
+│       ├── cpu.rs         Δ /proc/stat jiffies
+│       ├── mem.rs         /proc/meminfo
+│       ├── temp.rs        sysfs thermal zone
+│       ├── brightness.rs  sysfs backlight
+│       ├── volume.rs      throttled pamixer
+│       ├── disk.rs        statvfs + battery sysfs
+│       ├── load.rs        /proc/loadavg + uptime
+│       └── date.rs        time crate formatting + locales
+├── assets/
+│   ├── default-config.toml    embedded default (--print-config and first-run seed)
+│   ├── ferrite.svg            logo
+│   └── packs/example.toml     custom icon-pack template
+├── Cargo.toml                 dependencies, release profile, clippy lint levels
+├── Cargo.lock                 locked dependency graph
+├── LICENSE                    MIT
+└── README.md
+```
+
+## 🧪 Testing
+
+The repository has **no CI workflow**; all checks run locally. The suite is 14 unit tests embedded in the source modules:
+
+```sh
+cargo test --locked          # 14 tests
+cargo clippy --all-targets   # Cargo.toml: pedantic = deny, nursery = warn
+cargo build --release        # LTO + strip, opt-level "z"
+```
+
+| Test file         | Tests | Covers                                                                                                 |
+| ----------------- | ----: | ------------------------------------------------------------------------------------------------------ |
+| `src/main.rs`     |     4 | i3bar click-stream framing: first `[{...}` line, comma-prefixed events, lone `[`, malformed JSON       |
+| `src/layout.rs`   |     5 | placeholder/separator tokenization, empty braces, unterminated braces, name dedupe, Unicode separators |
+| `src/colors.rs`   |     3 | static defaults, pywal mapping with explicit TOML override, missing pywal keys fallback                |
+| `src/protocol.rs` |     2 | layout name injection when unset, explicit name/instance preservation                                  |
+
+## 🔐 Security
+
+Ferrite runs entirely as your user. It opens no network listener, reads no credentials, and needs no elevation; its inputs are local sysfs/proc files, the sway IPC socket, D-Bus, and `~/.config/ferrite/config.toml`.
+
+The one executable surface is intentional: `[click_actions]` values are run through `sh -c`, so treat the config as code you trust and keep it under your control. Forked helpers (`pamixer`, `iw`, `ip`, `checkupdates`, `bluetoothctl`) are hard-killed after their configured timeouts (`util::run_with_timeout`), and a missing helper simply hides its block.
+
 ## 🔭 Possible extensions
 
 weather (wttr.in, 30 min), per-core/GPU temperature via hwmon, a second timezone, calendar week, caps/num-lock, notification count (mako/dunst). Adding a module = a new file under `src/modules/` plus one arm in the `spawn` registry in `src/modules/mod.rs`.
 
 ## 📜 License
 
-MIT
+MIT © 2026 4q4r. See [LICENSE](LICENSE).
